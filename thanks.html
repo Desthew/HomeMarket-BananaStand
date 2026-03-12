@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дякуємо за замовлення</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1996452290936826');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1996452290936826&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+  <main class="thanks-page">
+    <div class="thanks-card">
+      <div class="thanks-icon">✓</div>
+      <h1>Дякуємо за замовлення!</h1>
+      <p>
+        Вашу заявку прийнято. Будь ласка, перевірте введені дані нижче.
+      </p>
+
+      <div class="order-summary">
+        <div class="order-summary__row">
+          <span>Товар</span>
+          <strong id="summaryProduct">—</strong>
+        </div>
+        <div class="order-summary__row">
+          <span>ПІБ</span>
+          <strong id="summaryName">—</strong>
+        </div>
+        <div class="order-summary__row">
+          <span>Телефон</span>
+          <strong id="summaryPhone">—</strong>
+        </div>
+        <div class="order-summary__row">
+          <span>Ціна</span>
+          <strong id="summaryPrice">—</strong>
+        </div>
+      </div>
+
+      <a href="index.html" class="btn">Повернутися назад</a>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    document.getElementById("summaryProduct").textContent =
+      params.get("product") || "Підвіс для бананів з нержавіючої сталі";
+
+    document.getElementById("summaryName").textContent =
+      params.get("name") || "Не вказано";
+
+    document.getElementById("summaryPhone").textContent =
+      params.get("phone") || "Не вказано";
+
+    document.getElementById("summaryPrice").textContent =
+      params.get("price") || "319 грн";
+  </script>
+</body>
+</html>
