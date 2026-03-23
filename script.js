@@ -125,6 +125,18 @@ if (orderForm) {
       product: "Підвіс для бананів з нержавіючої сталі"
     });
 
+    // Track Meta Lead event before redirecting to the thank-you page.
+    // Note: we intentionally do not send phone/name to Meta as event properties (privacy).
+    try {
+      if (typeof fbq === "function") {
+        fbq("track", "Lead", {
+          content_name: params.get("product") || "Lead"
+        });
+      }
+    } catch (err) {
+      // Do not break the checkout flow if tracking fails.
+    }
+
     window.location.href = `thanks.html?${params.toString()}`;
   });
 }
